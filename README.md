@@ -1,38 +1,40 @@
-# 3-Phase Inverter for Induction Motor Drive
+# Precision Current Measurement & Signal Conditioning Board
 
 ## Overview
 
-High-performance motor control is essential for modern industrial automation and robotics. This project features the development of a complete 3-phase inverter system designed specifically to drive a 380V (Delta) induction motor with a 2.2kW power rating.
+Accurate phase current feedback is the backbone of any Field-Oriented Control (FOC) system. This project involves a custom-engineered signal conditioning PCB designed to capture phase currents from a high-power inverter.
 
-Operating a high-power motor drive presents several complex engineering challenges:
-* Real-time execution of complex control algorithms
-* High-voltage safety and power stage isolation
-* Precise torque and speed regulation under varying loads
-* Integration of hardware and embedded firmware
+Interfacing sensitive analog circuits with high-voltage power electronics presents several challenges:
+* Galvanic isolation between power and control stages
+* Filtering out high-frequency PWM switching noise
+* Accurate signal amplification for ADC reading
+* Sourcing stable bipolar power rails ($\pm$15V) in a compact form factor
 
-This repository documents the system architecture, control algorithms, and simulation models used to achieve precise motor control.
+This repository details the schematic, layout, and debugging of the current sensing board.
 
 ## Objectives
 
 The main goals of this project are:
-* Design and implement a high-power 3-phase inverter topology
-* Calculate and select appropriate power semiconductors (MOSFETs) and isolated gate drivers
-* Develop and optimize Field-Oriented Control (FOC) algorithms for precise motor operation
-* Validate the control logic comprehensively before physical hardware deployment
+* Design an accurate current acquisition stage utilizing LEM sensors
+* Implement signal conditioning using INA128 instrumentation amplifiers
+* Design multi-stage active filters and isolation boundaries to ensure signal integrity
+* Manage complex PCB routing constraints for physical size demands and EMI reduction
+* Resolve hardware bring-up issues systematically
 
-*The project focuses heavily on firmware development, control logic simulation, and system integration on microcontrollers.*
+*This project focuses on analog hardware design, signal integrity, and PCB layout techniques.*
 
 ## Methodology
 
-The development process follows several rigorous steps:
-1. Define motor parameters and system requirements
-2. Formulate the mathematical model of the induction motor (Clarke/Park transformations)
-3. Design the control loops (current, speed) and tune PID controllers
-4. Build the system simulation and verify control strategies
-5. Generate and deploy C/C++ firmware onto the microcontroller
-6. Conduct hardware-in-the-loop (HiL) testing and final physical deployment
+The board development process follows several key steps:
+1. Define signal bandwidth requirements based on the motor's switching frequency
+2. Design the schematic, including sensing, filtering, and A2415S-2W power regulation stages
+3. Simulate the analog filter response and amplifier gain
+4. Execute the 2-layer PCB layout with strict attention to analog/digital ground separation
+5. Fabricate the board and populate components
+6. Perform prototype bring-up and systematically troubleshoot power and signal paths
 
-The system validation and deployment are carried out using:
-* **MATLAB/Simulink:** Control system modeling and simulation
-* **Typhoon HiL:** Hardware-in-the-Loop real-time testing
-* **STM32 MCU:** Embedded control execution
+The design and validation are carried out using:
+* **Altium Designer:** Schematic capture and PCB layout
+* **TINA-TI:** Analog circuit simulation and filter validation
+* **Multimeters & Lab Instruments:** Identifying and resolving power supply issues and soldering defects
+  
