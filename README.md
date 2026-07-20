@@ -1,4 +1,4 @@
-# Precision Current Measurement & Signal Conditioning Board
+# Precision Current Measurement using LEM & Signal Conditioning Board
 
 ## Overview
 
